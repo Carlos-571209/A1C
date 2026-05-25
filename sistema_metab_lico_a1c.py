@@ -19,7 +19,7 @@ st.markdown("""
     section[data-testid="stSidebar"] {display: none !important;}
     div[data-testid="collapsedSidebarNoOverlay"] {display: none !important;}
     
-    /* Configuración de pantalla de un solo vistazo (No scroll) */
+    /* Configuración de pantalla de un solo vistazo (No scroll general) */
     html, body, [data-testid="stAppViewContainer"] {
         overflow: hidden !important;
         height: 100vh !important;
@@ -88,15 +88,40 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# 3. BASE DE DATOS DE ALIMENTOS DEL MÉTODO DEL PLATO
+# 3. BASE DE DATOS DE ALIMENTOS EXPANDIDA (28 Alimentos, incluyendo yuca y plátano macho)
 foods = [
+    # Vegetales y fibras (50% del plato)
     {"name": "🥦 Brócoli", "category": "veg", "glycemic": "low", "fiber": 3.0},
     {"name": "🥬 Espinaca", "category": "veg", "glycemic": "low", "fiber": 2.2},
+    {"name": "🥬 Lechuga", "category": "veg", "glycemic": "low", "fiber": 1.3},
+    {"name": "🥗 Coleslaw (Ensalada de col)", "category": "veg", "glycemic": "low", "fiber": 2.0},
+    {"name": "🥕 Zanahoria", "category": "veg", "glycemic": "medium", "fiber": 2.8},
+    {"name": "🥑 Aguacate", "category": "veg", "glycemic": "low", "fiber": 6.7},
+    
+    # Proteínas y Grasas saludables (25% del plato)
+    {"name": "🐟 Atún (Favorito)", "category": "protein", "glycemic": "none", "fiber": 0.0},
+    {"name": "🐟 Sardinas", "category": "protein", "glycemic": "none", "fiber": 0.0},
+    {"name": "🦑 Calamares", "category": "protein", "glycemic": "none", "fiber": 0.0},
+    {"name": "🦐 Camarones", "category": "protein", "glycemic": "none", "fiber": 0.0},
     {"name": "🐟 Salmón", "category": "protein", "glycemic": "none", "fiber": 0.0},
     {"name": "🍗 Pollo", "category": "protein", "glycemic": "none", "fiber": 0.0},
+    {"name": "🥩 Carne de Res (85/15)", "category": "protein", "glycemic": "none", "fiber": 0.0},
+    {"name": "🥜 Almendras", "category": "protein", "glycemic": "low", "fiber": 12.5},
+    {"name": "🌰 Nueces", "category": "protein", "glycemic": "none", "fiber": 6.7},
+    {"name": "🥥 Macadamias", "category": "protein", "glycemic": "none", "fiber": 8.6},
+    {"name": "🥜 Cashews (Anacardos)", "category": "protein", "glycemic": "low", "fiber": 3.3},
+    
+    # Carbohidratos y frutas (25% del plato)
     {"name": "🍚 Arroz Integral", "category": "carb", "glycemic": "medium", "fiber": 1.8},
     {"name": "🍠 Batata / Camote", "category": "carb", "glycemic": "medium", "fiber": 3.0},
-    {"name": "🥑 Aguacate", "category": "veg", "glycemic": "low", "fiber": 6.7},
+    {"name": "🍞 Pan bajo en harina", "category": "carb", "glycemic": "low", "fiber": 5.0},
+    {"name": "🥔 Yuca asada o frita (Cassava)", "category": "carb", "glycemic": "high", "fiber": 1.8},
+    {"name": "🍌 Plátano macho al horno", "category": "carb", "glycemic": "medium", "fiber": 2.3},
+    {"name": "🍎 Manzana", "category": "carb", "glycemic": "low", "fiber": 2.4},
+    {"name": "🍒 Cerezas", "category": "carb", "glycemic": "low", "fiber": 2.1},
+    {"name": "🍐 Pera", "category": "carb", "glycemic": "low", "fiber": 3.1},
+    {"name": "🍌 Bananas", "category": "carb", "glycemic": "medium", "fiber": 2.6},
+    {"name": "🍓 Frutos rojos", "category": "carb", "glycemic": "low", "fiber": 5.3},
     {"name": "🍪 Galleta de Azúcar", "category": "carb", "glycemic": "high", "fiber": 0.5}
 ]
 
@@ -162,7 +187,6 @@ if slide_idx == 0:
         st.markdown("<p style='font-size:1rem; font-weight:800; text-align:center; color:#e2e8f0; margin-bottom:5px;'>Simulador Rápido: Nivel A1C e Impacto</p>", unsafe_allow_html=True)
         a1c_slider_val = st.slider("Ajuste el valor A1C:", 5.0, 12.0, 7.0, 0.5, key="portada_slider_val", label_visibility="collapsed")
         
-        # Calcular ángulo para aguja SVG
         percent = (a1c_slider_val - 5.0) / (12.0 - 5.0)
         angle = (percent * 180) - 90
         avg_glucose = int((28.7 * a1c_slider_val) - 46.7)
@@ -240,7 +264,7 @@ elif slide_idx == 1:
     </div>
     """, unsafe_allow_html=True)
 
-# --- DIAPOSITIVA 3: PILAR 1: EL MÉTODO DEL PLATO ---
+# --- DIAPOSITIVA 3: PILAR 1: EL MÉTODO DEL PLATO (BASE DE DATOS EXPANDIDA CON YUCA Y PLÁTANO) ---
 elif slide_idx == 2:
     st.markdown("<h2 style='font-size:2.2rem; font-weight:900; margin-bottom:0px;'>Pilar 1: Nutrición con Densidad Nutricional</h2>", unsafe_allow_html=True)
     st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:15px;'>Estructuración de porciones según el método del plato inteligente</p>", unsafe_allow_html=True)
@@ -248,12 +272,12 @@ elif slide_idx == 2:
     col1, col2 = st.columns([5, 7])
     with col1:
         st.markdown("<div class='medical-card' style='height:100%; display: flex; flex-direction: column; justify-content: center;'>", unsafe_allow_html=True)
-        st.markdown("<h4 style='font-size:1.2rem; font-weight:800; margin-bottom:5px;'>Plato Interactivo</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='font-size:1.2rem; font-weight:800; margin-bottom:5px;'>Plato Interactivo (28 Alimentos)</h4>", unsafe_allow_html=True)
         
         selected_food_names = st.multiselect(
             "Seleccione alimentos para el plato virtual:",
             [f["name"] for f in foods],
-            default=["🥦 Brócoli", "🍗 Pollo"],
+            default=["🥦 Brócoli", "🐟 Atún (Favorito)", "🥔 Yuca asada o frita (Cassava)"],
             label_visibility="collapsed"
         )
         st.markdown("</div>", unsafe_allow_html=True)
@@ -279,9 +303,10 @@ elif slide_idx == 2:
                 elif food["category"] == "carb":
                     carb_items.append(emoji_free)
                     
-        veg_text = " ".join(veg_items) if veg_items else "Vacío"
-        prot_text = " ".join(protein_items) if protein_items else "Vacío"
-        carb_text = " ".join(carb_items) if carb_items else "Vacío"
+        # Evitar desbordes del texto en SVG
+        veg_text = " ".join(veg_items[:4]) + ("..." if len(veg_items) > 4 else "") if veg_items else "Vacío"
+        prot_text = " ".join(protein_items[:3]) + ("..." if len(protein_items) > 3 else "") if protein_items else "Vacío"
+        carb_text = " ".join(carb_items[:3]) + ("..." if len(carb_items) > 3 else "") if carb_items else "Vacío"
         
         plate_svg = f"""
         <div style="display:flex; justify-content:center; align-items:center; margin:5px 0;">
@@ -289,13 +314,13 @@ elif slide_idx == 2:
                 <circle cx="150" cy="120" r="105" fill="#0f172a" stroke="#1e293b" stroke-width="5"/>
                 <path d="M 150 15 A 105 105 0 0 0 150 225 Z" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3"/>
                 <text x="95" y="60" fill="#10b981" font-family="Arial" font-size="9" font-weight="900" text-anchor="middle">50% VEG</text>
-                <text x="95" y="115" fill="#e2e8f0" font-family="Arial" font-size="12" text-anchor="middle">{veg_text}</text>
+                <text x="95" y="115" fill="#e2e8f0" font-family="Arial" font-size="11" text-anchor="middle">{veg_text}</text>
                 <path d="M 150 15 A 105 105 0 0 1 255 120 L 150 120 Z" fill="rgba(59, 130, 246, 0.08)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3"/>
                 <text x="205" y="60" fill="#3b82f6" font-family="Arial" font-size="8" font-weight="900" text-anchor="middle">25% PROT</text>
-                <text x="205" y="95" fill="#e2e8f0" font-family="Arial" font-size="12" text-anchor="middle">{prot_text}</text>
+                <text x="205" y="95" fill="#e2e8f0" font-family="Arial" font-size="11" text-anchor="middle">{prot_text}</text>
                 <path d="M 150 120 L 255 120 A 105 105 0 0 1 150 225 Z" fill="rgba(245, 158, 11, 0.08)" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
                 <text x="205" y="170" fill="#f59e0b" font-family="Arial" font-size="8" font-weight="900" text-anchor="middle">25% CARB</text>
-                <text x="205" y="145" fill="#e2e8f0" font-family="Arial" font-size="12" text-anchor="middle">{carb_text}</text>
+                <text x="205" y="145" fill="#e2e8f0" font-family="Arial" font-size="11" text-anchor="middle">{carb_text}</text>
             </svg>
         </div>
         """
@@ -309,19 +334,19 @@ elif slide_idx == 2:
         if len(selected_food_names) == 0:
             glycemic_load = "VACÍO"
             gly_color = "#64748b"
-            advice = "Comience por añadir brócoli o aguacate para aportar fibra y grasas saludables."
+            advice = "Comience por añadir brócoli, lechuga o aguacate para aportar fibra y grasas saludables."
         elif high_glycemic_alert:
-            glycemic_load = "CRÍTICA"
+            glycemic_load = "CRÍTICA/ALTA"
             gly_color = "#ef4444"
             insulin_impact = "Pico Elevado"
             ins_color = "#ef4444"
-            advice = "⚠️ La presencia de azúcares rápidos genera una respuesta insulínica severa. Modifique su elección."
+            advice = "⚠️ Almidones densos o azúcares rápidos (Yuca frita/Galleta) generan una respuesta insulínica severa."
         elif len(carb_items) > len(veg_items):
             glycemic_load = "MODERADA"
             gly_color = "#f59e0b"
             insulin_impact = "Moderado"
             ins_color = "#f59e0b"
-            advice = "Aumente la proporción de vegetales sobre la de carbohidratos para retrasar el vaciamiento gástrico."
+            advice = "Aumente la proporción de vegetales No Almidonados sobre la de carbohidratos para retrasar el vaciamiento."
             
         col_m1, col_m2 = st.columns([4, 8])
         with col_m1:
@@ -413,7 +438,7 @@ elif slide_idx == 4:
                 <span style="color:#10b981; font-weight:900; font-size:0.8rem; tracking-wider; display:block; margin-bottom:3px;"><i class="fa-solid fa-clock"></i> TIMING CLÍNICO</span>
                 <h4 style="font-size:1.35rem; font-weight:800; color:#fff; margin-bottom:8px;">Caminar 10-20 Minutos</h4>
                 <p style="font-size:0.95rem; color:#cbd5e1; line-height:1.45; margin-bottom:10px;">
-                    La contracción mecánica del músculo fuerza la translocación de los transportadores celulares <strong>GLUT4</strong> a la superficie de la membrana. Esto permite que el azúcar entre directamente al músculo esquelético para quemarse sin requerir una secreción pancreática de insulina.
+                    La contracción mecánica del músculo fuerza la translocación de los transportadores celulares <strong>GLUT4</strong> a la superficie de la membrana. Esto permite que la glucosa entre directamente al músculo esquelético para quemarse sin requerir una secreción pancreática de insulina.
                 </p>
             </div>
             <div style="background:#020617; padding:10px; border-radius:10px; border:1px solid #1e293b; display:flex; align-items:center; gap:10px;">
@@ -460,7 +485,6 @@ elif slide_idx == 5:
         """, unsafe_allow_html=True)
         
     with col2:
-        # Altura reducida a 240px para que encaje perfectamente sin scroll
         soleus_component_html = """
         <div style="background-color:#0f172a; border: 1px solid #1e293b; border-radius:0.75rem; padding:1rem; text-align:center; font-family:system-ui,sans-serif; color:#f8fafc;">
             <div style="margin:0 auto 0.5rem auto; height:100px; width:100%; max-width:240px; background:#020617; border-radius:0.5rem; border:1px solid #334155; display:flex; justify-content:center; align-items:center;">
@@ -569,7 +593,6 @@ elif slide_idx == 7:
         """, unsafe_allow_html=True)
         
     with col2:
-        # Altura del componente de respiración reducida a 220px para total acople
         breathing_component_html = """
         <div style="background-color:#0f172a; border: 1px solid #1e293b; border-radius:0.75rem; padding:1rem; text-align:center; font-family:system-ui,sans-serif; color:#f8fafc;">
             <div style="position:relative; width:100px; height:100px; margin:0.5rem auto; display:flex; justify-content:center; align-items:center;">
@@ -640,7 +663,7 @@ elif slide_idx == 7:
 # --- DIAPOSITIVA 9: ESTRATEGIA DE DECISIÓN: SEIS SOMBREROS ---
 elif slide_idx == 8:
     st.markdown("<h2 style='font-size:2.2rem; font-weight:900; margin-bottom:0px;'>Estrategia de Decisión: Seis Sombreros de Pensamiento</h2>", unsafe_allow_html=True)
-    st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:10px;'>Análisis conductual multidimensional para la adopción exitosa de hábitos</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:10px;'>Análisis conductual multidimensional para la adopción de hábitos</p>", unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -689,12 +712,12 @@ elif slide_idx == 8:
         <div class="medical-card" style="background:#1e3a8a; color:#ffffff; height:200px; display:flex; flex-direction:column; justify-content:center; margin-top:10px;">
             <span style="font-weight:950; font-size:0.9rem; block; color:#93c5fd;"><i class="fa-solid fa-crown mr-1"></i> SOMBRERO AZUL</span>
             <p style="font-size:0.8rem; margin-top:5px; line-height:1.4; color:#dbeafe; margin-bottom:0;">
-                <strong>Dirección:</strong> Implementar un programa estructurado de 12 semanas y auditar de forma empírica el A1C basal mediante analítica a los 90 días exactos.
+                <strong>Dirección:</strong> Implementar un programa de 12 semanas y auditar de forma empírica el A1C basal mediante analítica a los 90 días exactos.
             </p>
         </div>
         """, unsafe_allow_html=True)
 
-# --- DIAPOSITIVA 10: SIMULADOR DE REDUCCIÓN PREDICTIVA DE A1C ---
+# --- DIAPOSITIVA 10: SIMULADOR DE REDUCCIÓN PREDICTIVA DE A1C (OPERADOR 'and' CORREGIDO) ---
 elif slide_idx == 9:
     st.markdown("<h2 style='font-size:2.2rem; font-weight:900; margin-bottom:0px;'>Simulador de Reducción Predictiva de A1C</h2>", unsafe_allow_html=True)
     st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:15px;'>Estime el impacto acumulativo de estructurar hábitos semanales</p>", unsafe_allow_html=True)
@@ -704,7 +727,6 @@ elif slide_idx == 9:
         st.markdown("<div class='medical-card' style='height:100%; display: flex; flex-direction: column; justify-content: center;'>", unsafe_allow_html=True)
         st.markdown("<h4 style='font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:10px;'>Ajustes del Estilo de Vida</h4>", unsafe_allow_html=True)
         
-        # Usamos selectbox compactas en vez de sliders verticales para optimizar la altura de la pantalla
         sc_seq = st.selectbox(
             "Secuenciación de Alimentos:",
             ["Nunca", "A veces", "Siempre (100%)"],
@@ -730,7 +752,6 @@ elif slide_idx == 9:
         st.markdown("<div class='medical-card medical-glow-green' style='text-align:center; height: 100%; display: flex; flex-direction: column; justify-content: center;'>", unsafe_allow_html=True)
         st.markdown("<span style='color:#64748b; font-weight:900; font-size:0.8rem; tracking-wider;'>PROYECCIÓN DE MEJORA METABÓLICA</span>", unsafe_allow_html=True)
         
-        # Algoritmo predictivo de reducción de A1C
         predicted_reduction = 0.0
         
         if sc_seq == "A veces":
@@ -754,10 +775,11 @@ elif slide_idx == 9:
         st.markdown(f"<h3 style='font-size:3.5rem; font-weight:900; color:#10b981; margin: 5px 0;'>-{predicted_reduction:.1f}% <span style='font-size:1.5rem; font-weight:400; color:#94a3b8;'>de A1C</span></h3>", unsafe_allow_html=True)
         
         feedback_text = ""
+        # CORRECCIÓN DE SINTAXIS CLAVE: REEMPLAZO DE '&&' POR EL OPERADOR NATIVO 'and' DE PYTHON
         if predicted_reduction == 0:
-            feedback_text = "Modifique los parámetros de la izquierda para evaluar cómo las elecciones diarias se acumulan en un efecto metabólico masivo en sangre."
+            feedback_text = "Modifique los parámetros de la izquierda para evaluar cómo las elecciones de vida se acumulan en un efecto metabólico masivo en sangre."
         elif predicted_reduction > 0 and predicted_reduction <= 0.6:
-            feedback_text = "🟢 Buen comienzo. Con este cambio reducirá notablemente el riesgo de picos bruscos post-comidas."
+            feedback_text = "🟢 Buen comienzo. Con este cambio metabólico reducirá notablemente el riesgo de picos bruscos post-comidas."
         elif predicted_reduction > 0.6 and predicted_reduction <= 1.2:
             feedback_text = "🔥 ¡Impacto Robusto! Esta reducción es comparable al efecto de un fármaco hipoglucemiante estándar."
         else:
