@@ -88,7 +88,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# 3. BASE DE DATOS DE ALIMENTOS EXPANDIDA (28 Alimentos, incluyendo yuca y plátano macho)
+# 3. BASE DE DATOS DE ALIMENTOS EXPANDIDA (28 Alimentos, incluyendo yuca asada exclusivamente)
 foods = [
     # Vegetales y fibras (50% del plato)
     {"name": "🥦 Brócoli", "category": "veg", "glycemic": "low", "fiber": 3.0},
@@ -115,7 +115,7 @@ foods = [
     {"name": "🍚 Arroz Integral", "category": "carb", "glycemic": "medium", "fiber": 1.8},
     {"name": "🍠 Batata / Camote", "category": "carb", "glycemic": "medium", "fiber": 3.0},
     {"name": "🍞 Pan bajo en harina", "category": "carb", "glycemic": "low", "fiber": 5.0},
-    {"name": "🥔 Yuca asada o frita (Cassava)", "category": "carb", "glycemic": "high", "fiber": 1.8},
+    {"name": "🥔 Yuca asada (Cassava)", "category": "carb", "glycemic": "medium", "fiber": 1.8},  # Ajustado a Yuca Asada exclusivamente (IG Medio)
     {"name": "🍌 Plátano macho al horno", "category": "carb", "glycemic": "medium", "fiber": 2.3},
     {"name": "🍎 Manzana", "category": "carb", "glycemic": "low", "fiber": 2.4},
     {"name": "🍒 Cerezas", "category": "carb", "glycemic": "low", "fiber": 2.1},
@@ -167,7 +167,7 @@ if slide_idx == 0:
         <div class="medical-card" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 10px;">La Ventana de Medición Celular</h3>
             <p style="font-size:1.05rem; color:#cbd5e1; line-height: 1.5; margin-bottom: 15px;">
-                La hemoglobina glucosilada (A1C) representa el porcentaje de glóbulos rojos que han sido recubiertos de azúcar en sangre de forma espontánea. Al durar estas células aproximadamente 120 días, la prueba de laboratorio proporciona una auditoría objetiva y real de su salud metabólica sin posibilidad de alteración por ayunos previos.
+                La hemoglobina glucosilada (A1C) represents el porcentaje de glóbulos rojos que han sido recubiertos de azúcar en sangre de forma espontánea. Al durar estas células aproximadamente 120 días, la prueba de laboratorio proporciona una auditoría objetiva y real de su salud metabólica sin posibilidad de alteración por ayunos previos.
             </p>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                 <div style="background:#020617; padding:12px; border-radius:10px; border:1px solid #1e293b;">
@@ -264,7 +264,7 @@ elif slide_idx == 1:
     </div>
     """, unsafe_allow_html=True)
 
-# --- DIAPOSITIVA 3: PILAR 1: EL MÉTODO DEL PLATO (BASE DE DATOS EXPANDIDA CON YUCA Y PLÁTANO) ---
+# --- DIAPOSITIVA 3: PILAR 1: EL MÉTODO DEL PLATO (CON YUCA ASADA EXCLUSIVAMENTE) ---
 elif slide_idx == 2:
     st.markdown("<h2 style='font-size:2.2rem; font-weight:900; margin-bottom:0px;'>Pilar 1: Nutrición con Densidad Nutricional</h2>", unsafe_allow_html=True)
     st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:15px;'>Estructuración de porciones según el método del plato inteligente</p>", unsafe_allow_html=True)
@@ -277,7 +277,7 @@ elif slide_idx == 2:
         selected_food_names = st.multiselect(
             "Seleccione alimentos para el plato virtual:",
             [f["name"] for f in foods],
-            default=["🥦 Brócoli", "🐟 Atún (Favorito)", "🥔 Yuca asada o frita (Cassava)"],
+            default=["🥦 Brócoli", "🐟 Atún (Favorito)", "🥔 Yuca asada (Cassava)"],
             label_visibility="collapsed"
         )
         st.markdown("</div>", unsafe_allow_html=True)
@@ -340,7 +340,7 @@ elif slide_idx == 2:
             gly_color = "#ef4444"
             insulin_impact = "Pico Elevado"
             ins_color = "#ef4444"
-            advice = "⚠️ Almidones densos o azúcares rápidos (Yuca frita/Galleta) generan una respuesta insulínica severa."
+            advice = "⚠️ La presencia de azúcares rápidos (Galleta de azúcar) genera una respuesta insulínica severa."
         elif len(carb_items) > len(veg_items):
             glycemic_load = "MODERADA"
             gly_color = "#f59e0b"
@@ -717,7 +717,7 @@ elif slide_idx == 8:
         </div>
         """, unsafe_allow_html=True)
 
-# --- DIAPOSITIVA 10: SIMULADOR DE REDUCCIÓN PREDICTIVA DE A1C (OPERADOR 'and' CORREGIDO) ---
+# --- DIAPOSITIVA 10: SIMULADOR DE REDUCCIÓN PREDICTIVA DE A1C ---
 elif slide_idx == 9:
     st.markdown("<h2 style='font-size:2.2rem; font-weight:900; margin-bottom:0px;'>Simulador de Reducción Predictiva de A1C</h2>", unsafe_allow_html=True)
     st.markdown("<p style='font-size:1.05rem; color:#94a3b8; margin-bottom:15px;'>Estime el impacto acumulativo de estructurar hábitos semanales</p>", unsafe_allow_html=True)
@@ -775,9 +775,8 @@ elif slide_idx == 9:
         st.markdown(f"<h3 style='font-size:3.5rem; font-weight:900; color:#10b981; margin: 5px 0;'>-{predicted_reduction:.1f}% <span style='font-size:1.5rem; font-weight:400; color:#94a3b8;'>de A1C</span></h3>", unsafe_allow_html=True)
         
         feedback_text = ""
-        # CORRECCIÓN DE SINTAXIS CLAVE: REEMPLAZO DE '&&' POR EL OPERADOR NATIVO 'and' DE PYTHON
         if predicted_reduction == 0:
-            feedback_text = "Modifique los parámetros de la izquierda para evaluar cómo las elecciones de vida se acumulan en un efecto metabólico masivo en sangre."
+            feedback_text = "Modifique los parámetros de la izquierda para evaluar cómo las elecciones de vida se acumulan en un efecto masivo en sangre."
         elif predicted_reduction > 0 and predicted_reduction <= 0.6:
             feedback_text = "🟢 Buen comienzo. Con este cambio metabólico reducirá notablemente el riesgo de picos bruscos post-comidas."
         elif predicted_reduction > 0.6 and predicted_reduction <= 1.2:
